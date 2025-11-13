@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Image Generator - Gemini AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Bulk Image Generator</h1>
+            <p class="subtitle">Generate multiple AI-powered content using Gemini API</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="single">Single Generation</button>
+                    <button class="tab-btn" data-tab="bulk">Bulk Generation</button>
+                </div>
+
+                <!-- Single Generation Tab -->
+                <div id="single-tab" class="tab-content active">
+                    <div class="input-group">
+                        <label for="single-prompt">Enter your prompt:</label>
+                        <textarea
+                            id="single-prompt"
+                            placeholder="Describe the image you want to generate..."
+                            rows="4"
+                        ></textarea>
+                    </div>
+                    <div class="model-selector">
+                        <label for="single-model">Model:</label>
+                        <select id="single-model">
+                            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                            <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                            <option value="gemini-pro">Gemini Pro</option>
+                        </select>
+                    </div>
+                    <button id="generate-single-btn" class="btn btn-primary">
+                        Generate
+                    </button>
+                </div>
+
+                <!-- Bulk Generation Tab -->
+                <div id="bulk-tab" class="tab-content">
+                    <div class="input-group">
+                        <label for="bulk-prompts">Enter prompts (one per line):</label>
+                        <textarea
+                            id="bulk-prompts"
+                            placeholder="Enter multiple prompts, one per line...&#10;Example:&#10;A sunset over mountains&#10;A futuristic city&#10;A peaceful forest"
+                            rows="10"
+                        ></textarea>
+                    </div>
+                    <div class="bulk-controls">
+                        <div class="model-selector">
+                            <label for="bulk-model">Model:</label>
+                            <select id="bulk-model">
+                                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                                <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                                <option value="gemini-pro">Gemini Pro</option>
+                            </select>
+                        </div>
+                        <div class="prompt-counter">
+                            <span id="prompt-count">0</span> prompts
+                        </div>
+                    </div>
+                    <button id="generate-bulk-btn" class="btn btn-primary">
+                        Generate All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div id="progress-section" class="progress-section" style="display: none;">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" class="progress-text">Processing...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section">
+                <div class="results-header">
+                    <h2>Results</h2>
+                    <button id="clear-results-btn" class="btn btn-secondary" style="display: none;">
+                        Clear All
+                    </button>
+                </div>
+                <div id="results-container" class="results-container">
+                    <div class="empty-state">
+                        <p>No results yet. Generate some content to see them here!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Google Gemini API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
